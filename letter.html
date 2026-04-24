@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信件详情 - 查令十字街84号</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Courier+Prime&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e2d1b0; /* 更深一点的牛皮纸底色 */
+            font-family: 'Noto Serif SC', serif;
+            display: flex;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .paper {
+            background: #fdfaf0;
+            max-width: 700px;
+            width: 100%;
+            padding: 3rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            /* 模拟手撕纸张的底部边缘效果 */
+            clip-path: polygon(0% 0%, 100% 0%, 100% 98%, 95% 100%, 90% 98%, 85% 100%, 80% 98%, 75% 100%, 70% 98%, 65% 100%, 60% 98%, 55% 100%, 50% 98%, 45% 100%, 40% 98%, 35% 100%, 30% 98%, 25% 100%, 20% 98%, 15% 100%, 10% 98%, 5% 100%, 0% 98%);
+        }
+        .typewriter { font-family: 'Courier Prime', monospace; }
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            text-decoration: none;
+            color: #8b4513;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← 返回书阁</a>
+
+    <article class="paper">
+        <header class="mb-8 border-b border-gray-200 pb-4">
+            <p class="typewriter text-gray-500 mb-2" id="letter-date">Date Loading...</p>
+            <h1 class="text-2xl font-bold" id="letter-title">Letter Title</h1>
+        </header>
+        
+        <div class="leading-relaxed text-lg text-gray-800 space-y-4" id="letter-content">
+            </div>
+
+        <footer class="mt-12 pt-8 border-t border-dashed border-gray-300">
+            <p class="typewriter italic text-right" id="letter-footer">Sincerely,</p>
+        </footer>
+    </article>
+
+    <script>
+        // 一个简单的逻辑：根据网址后面的参数来显示不同的信件
+        const params = new URLSearchParams(window.location.search);
+        const letterId = params.get('id');
+
+        const letters = {
+            '1': {
+                date: '1949年10月5日',
+                title: '海莲 · 汉芙 致 马克斯与科恩书店',
+                content: '<p>亲爱的先生：</p><p>我在《星期六文学评论》上看到你们的广告，说你们专营绝版书。我列了一份书单在下面，这些书我在纽约根本找不到。如果你们有这些书，且价格每本不超过五美元，请寄给我。</p><p>我是一个对书有着极度饥渴的穷作家...</p>',
+                footer: '海莲 · 汉芙'
+            },
+            '2': {
+                date: '1949年10月25日',
+                title: '弗兰克 · 德尔 致 海莲 · 汉芙',
+                content: '<p>亲爱的汉芙小姐：</p><p>感谢您的来信。我们要冒昧地通知您，您寻找的那本哈兹里特散文集，我们已经为您找到了。这是一本非常精美的版本，售价恰好符合您的要求。</p><p>我们已经在为您准备寄送事宜...</p>',
+                footer: '弗兰克 · 德尔'
+            }
+        };
+
+        if(letters[letterId]) {
+            const data = letters[letterId];
+            document.getElementById('letter-date').innerText = data.date;
+            document.getElementById('letter-title').innerText = data.title;
+            document.getElementById('letter-content').innerHTML = data.content;
+            document.getElementById('letter-footer').innerText = '您的，' + data.footer;
+        }
+    </script>
+</body>
+</html>

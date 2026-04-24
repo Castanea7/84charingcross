@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查令十字街84号 - 文学与友谊的见证</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Courier+Prime&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f2e7; /* 羊皮纸色 */
+            font-family: 'Noto Serif SC', serif;
+            color: #2c2c2c;
+        }
+        .typewriter {
+            font-family: 'Courier Prime', monospace;
+        }
+        .air-mail-border {
+            border: 10px solid transparent;
+            border-image: repeating-linear-gradient(45deg, #d9534f 0, #d9534f 20px, transparent 20px, transparent 40px, #5bc0de 40px, #5bc0de 60px, transparent 60px, transparent 80px) 10;
+        }
+        .stamp-btn {
+            background-color: #b22222; /* 经典的深红色 */
+    color: #ffffff !important; /* 强制文字为纯白色 */
+    font-weight: 700;          /* 极粗体，增加辨识度 */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* 稍微深一点的阴影，让白字更跳脱 */
+     
+    /* 保持原有的形状剪裁 */
+    clip-path: polygon(0% 10%, 10% 10%, 10% 0%, 20% 0%, 20% 10%, 30% 10%, 30% 0%, 40% 0%, 40% 10%, 50% 10%, 50% 0%, 60% 0%, 60% 10%, 70% 10%, 70% 0%, 80% 0%, 80% 10%, 90% 10%, 90% 0%, 100% 0%, 100% 10%, 90% 10%, 90% 20%, 100% 20%, 100% 30%, 90% 30%, 90% 40%, 100% 40%, 100% 50%, 90% 50%, 90% 60%, 100% 60%, 100% 70%, 90% 70%, 90% 80%, 100% 80%, 100% 90%, 90% 90%, 90% 100%, 80% 100%, 80% 90%, 70% 90%, 70% 100%, 60% 100%, 60% 90%, 50% 90%, 50% 100%, 40% 100%, 40% 90%, 30% 90%, 30% 100%, 20% 100%, 20% 90%, 10% 90%, 10% 100%, 0% 100%, 0% 90%, 10% 90%, 10% 80%, 0% 80%, 0% 70%, 10% 70%, 10% 60%, 0% 60%, 0% 50%, 10% 50%, 10% 40%, 0% 40%, 0% 30%, 10% 30%, 10% 20%, 0% 20%);
+    
+    /* 修正位置：确保它在容器内垂直水平居中 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+        }
+        .letter-card {
+            background: white;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .letter-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+
+    <header class="max-w-4xl mx-auto air-mail-border p-8 md:p-16 text-center mb-16 bg-white shadow-lg">
+        <div class="inline-block px-4 py-1 border-2 border-red-700 text-red-700 font-bold mb-4 transform -rotate-3">
+            AIR MAIL
+        </div>
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 typewriter">84, Charing Cross Road</h1>
+        <p class="text-xl italic text-gray-600">Marks & Co. Antiquarian Booksellers</p>
+        <div class="mt-8">
+            <button class="stamp-btn px-8 py-4 text-white font-bold hover:bg-red-800 transition">
+                开启书信
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto">
+        <h2 class="text-2xl font-bold mb-8 border-b-2 border-gray-300 pb-2">往来书信 / The Letters</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    
+    <a href="letter.html?id=1" class="letter-card p-6 border-t-4 border-blue-400 block transition-all">
+        <p class="text-sm text-gray-400 mb-2 typewriter">1949年10月5日</p>
+        <p class="font-bold mb-4 text-black">海莲 · 汉芙 致 马克斯与科恩书店</p>
+        <p class="text-sm leading-relaxed text-gray-700">“你们在《星期六文学评论》上的广告说...”</p>
+    </a>
+
+    <a href="letter.html?id=2" class="letter-card p-6 border-t-4 border-red-400 block transition-all">
+        <p class="text-sm text-gray-400 mb-2 typewriter">1949年10月25日</p>
+        <p class="font-bold mb-4 text-black">弗兰克 · 德尔 致 海莲 · 汉芙</p>
+        <p class="text-sm leading-relaxed text-gray-700">“我们要冒昧地通知您...”</p>
+    </a>
+
+</div>
+
+       <section class="mt-20 text-center">
+    <img src="london-map.jpg" alt="复古手绘伦敦地图，标注查令十字街" class="w-full h-auto rounded shadow-lg border-4 border-white">
+
+    <p class="mt-4 text-sm text-gray-500 typewriter">London, WC2, United Kingdom</p>
+</section>
+    </main>
+
+    <footer class="mt-20 text-center border-t border-gray-300 pt-8 opacity-60">
+        <p class="typewriter text-xs">“如果您碰巧路过查令十字街84号，请代我献上一吻。”</p>
+    </footer>
+
+<script>
+    const btn = document.querySelector('.stamp-btn');
+    btn.onclick = function() {
+        alert("弗兰克：海莲，新的一批古籍已经到了，希望你喜欢。");
+    };
+</script>
+
+</body>
+</html>
